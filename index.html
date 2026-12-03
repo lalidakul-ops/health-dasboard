@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Health Tracker | Weekly Dashboard</title>
+<style>
+:root{--bg:#f5f7f6;--card:#fff;--ink:#20312d;--muted:#71817b;--green:#2d8a70;--mint:#e6f4ef;--blue:#668fd0;--line:#e8eeeb;--orange:#d99a4e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"Noto Sans Thai",Tahoma,sans-serif}
+.wrap{max-width:1050px;margin:0 auto;padding:34px 22px 48px}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:25px}
+.eyebrow{font-size:12px;letter-spacing:1.5px;color:var(--green);font-weight:800;text-transform:uppercase}
+h1{font-size:30px;margin:7px 0 5px;letter-spacing:-.5px}.sub{color:var(--muted);font-size:14px}
+.pill{background:var(--mint);color:var(--green);padding:9px 13px;border-radius:30px;font-size:13px;font-weight:700;white-space:nowrap}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:22px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:19px;box-shadow:0 5px 20px rgba(32,49,45,.035)}
+.kpi-label{font-size:13px;color:var(--muted);font-weight:600}.kpi-value{font-size:30px;font-weight:800;margin:10px 0 3px;letter-spacing:-.8px}.kpi-note{font-size:12px;color:var(--muted)}
+.icon{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:11px;background:var(--mint);margin-bottom:12px;font-size:17px}
+.section-title{font-size:17px;font-weight:800;margin:0 0 4px}.section-sub{font-size:12px;color:var(--muted);margin-bottom:18px}
+.charts{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px}
+.chart-wrap{height:230px;position:relative}.chart-wrap svg{width:100%;height:100%;overflow:visible}
+.legend{display:flex;gap:16px;font-size:12px;color:var(--muted);margin-top:10px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+table{width:100%;border-collapse:collapse;font-size:13px}th{text-align:left;color:var(--muted);font-weight:700;background:#f8faf9}th,td{padding:13px 12px;border-bottom:1px solid var(--line)}tr:last-child td{border-bottom:0}.day{font-weight:700}.activity{display:inline-block;padding:5px 9px;border-radius:20px;background:#f0f5f3}.rest{background:#f5f1eb;color:#98703c}.num{font-variant-numeric:tabular-nums}
+.footer{margin-top:15px;color:var(--muted);font-size:12px;line-height:1.7}
+@media(max-width:760px){.kpis{grid-template-columns:repeat(2,1fr)}.charts{grid-template-columns:1fr}h1{font-size:25px}.wrap{padding:25px 14px 36px}.card{padding:16px}table{font-size:12px}th,td{padding:11px 7px}.pill{font-size:11px}}
+@media(max-width:390px){.kpi-value{font-size:25px}.sub{font-size:12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <div><div class="eyebrow">Personal wellness</div><h1>Health Tracker</h1><div class="sub">แดชบอร์ดสุขภาพรายสัปดาห์ · 7–13 กันยายน</div></div>
+ <div class="pill">น้ำหนักพื้นฐาน 85 กก.</div>
+</header>
+
+<section class="kpis">
+ <div class="card"><div class="icon">🏃</div><div class="kpi-label">วันออกกำลังกาย</div><div class="kpi-value">6 <span style="font-size:15px;color:#71817b;font-weight:600">/ 7 วัน</span></div><div class="kpi-note">เป้าหมาย 5 วัน/สัปดาห์ · เกินเป้า 1 วัน</div></div>
+ <div class="card"><div class="icon">⏱️</div><div class="kpi-label">เวลาออกกำลังกายรวม</div><div class="kpi-value">225 <span style="font-size:15px;color:#71817b;font-weight:600">นาที</span></div><div class="kpi-note">เท่ากับ 3 ชม. 45 นาที</div></div>
+ <div class="card"><div class="icon">🌙</div><div class="kpi-label">ชั่วโมงนอนเฉลี่ย</div><div class="kpi-value">7.16 <span style="font-size:15px;color:#71817b;font-weight:600">ชม./คืน</span></div><div class="kpi-note">เกณฑ์ผู้ใหญ่ทั่วไป 7–9 ชม.</div></div>
+ <div class="card"><div class="icon">💧</div><div class="kpi-label">น้ำดื่มเฉลี่ย</div><div class="kpi-value">1.67 <span style="font-size:15px;color:#71817b;font-weight:600">ลิตร/วัน</span></div><div class="kpi-note">ปรับเพิ่มตามเหงื่อ อากาศ และความกระหาย</div></div>
+</section>
+
+<section class="charts">
+ <div class="card">
+  <h2 class="section-title">แนวโน้มการนอน</h2><div class="section-sub">ชั่วโมงนอนในแต่ละวัน</div>
+  <div class="chart-wrap"><svg id="sleepChart" viewBox="0 0 500 220" role="img" aria-label="กราฟชั่วโมงนอน 7 วัน"></svg></div>
+  <div class="legend"><span><i class="dot" style="background:#668fd0"></i>ชั่วโมงนอน</span><span>เส้นประ = 7 ชม. (ขอบล่างเกณฑ์ทั่วไป)</span></div>
+ </div>
+ <div class="card">
+  <h2 class="section-title">แนวโน้มการดื่มน้ำ</h2><div class="section-sub">ปริมาณน้ำดื่มในแต่ละวัน (ลิตร)</div>
+  <div class="chart-wrap"><svg id="waterChart" viewBox="0 0 500 220" role="img" aria-label="กราฟปริมาณน้ำดื่ม 7 วัน"></svg></div>
+  <div class="legend"><span><i class="dot" style="background:#2d8a70"></i>ปริมาณน้ำดื่ม</span></div>
+ </div>
+</section>
+
+<section class="card">
+ <h2 class="section-title">กิจกรรมและข้อมูลรายวัน</h2><div class="section-sub">สรุปครบทั้ง 7 วัน</div>
+ <div style="overflow-x:auto">
+ <table><thead><tr><th>วันที่</th><th>กิจกรรม</th><th>เวลา</th><th>การนอน</th><th>น้ำดื่ม</th></tr></thead>
+ <tbody>
+ <tr><td class="day">7 ก.ย. · จ.</td><td><span class="activity">วิ่ง</span></td><td class="num">30 นาที</td><td class="num">7.2 ชม.</td><td class="num">1.8 ลิตร</td></tr>
+ <tr><td class="day">8 ก.ย. · อ.</td><td><span class="activity">ปั่นจักรยาน</span></td><td class="num">45 นาที</td><td class="num">6.5 ชม.</td><td class="num">1.5 ลิตร</td></tr>
+ <tr><td class="day">9 ก.ย. · พ.</td><td><span class="activity">วิ่ง</span></td><td class="num">30 นาที</td><td class="num">7.2 ชม.</td><td class="num">1.8 ลิตร</td></tr>
+ <tr><td class="day">10 ก.ย. · พฤ.</td><td><span class="activity">กระโดดเชือก</span></td><td class="num">45 นาที</td><td class="num">6.5 ชม.</td><td class="num">1.5 ลิตร</td></tr>
+ <tr><td class="day">11 ก.ย. · ศ.</td><td><span class="activity">วิ่ง</span></td><td class="num">30 นาที</td><td class="num">7.2 ชม.</td><td class="num">1.8 ลิตร</td></tr>
+ <tr><td class="day">12 ก.ย. · ส.</td><td><span class="activity">ปั่นจักรยาน</span></td><td class="num">45 นาที</td><td class="num">6.5 ชม.</td><td class="num">1.5 ลิตร</td></tr>
+ <tr><td class="day">13 ก.ย. · อา.</td><td><span class="activity rest">พัก</span></td><td class="num">0 นาที</td><td class="num">9 ชม.</td><td class="num">1.8 ลิตร</td></tr>
+ </tbody></table></div>
+</section>
+<div class="footer">หมายเหตุ: ค่าเฉลี่ยคำนวณจากข้อมูล 7 วันที่ให้มา (นอนเฉลี่ย 7.16 ชม./คืน และน้ำเฉลี่ย 1.67 ลิตร/วัน) ปริมาณน้ำที่เหมาะสมแตกต่างกันตามบุคคลและกิจกรรม กราฟนี้ใช้แสดงแนวโน้ม ไม่ใช่การวินิจฉัยทางการแพทย์</div>
+</div>
+<script>
+const labels=['7 ก.ย.','8 ก.ย.','9 ก.ย.','10 ก.ย.','11 ก.ย.','12 ก.ย.','13 ก.ย.'];
+function drawChart(id, values, min, max, step, color, unit, refLine=null){
+ const svg=document.getElementById(id), W=500,H=220,L=42,R=15,T=15,B=35, pw=W-L-R,ph=H-T-B;
+ const x=i=>L+i*pw/(values.length-1), y=v=>T+(max-v)*ph/(max-min);
+ let s='';
+ for(let v=min;v<=max+0.0001;v+=step){let yy=y(v);s+=`<line x1="${L}" y1="${yy}" x2="${W-R}" y2="${yy}" stroke="#e9efec" stroke-width="1"/><text x="${L-9}" y="${yy+4}" text-anchor="end" font-size="11" fill="#84928c">${v}</text>`}
+ if(refLine!==null){let yy=y(refLine);s+=`<line x1="${L}" y1="${yy}" x2="${W-R}" y2="${yy}" stroke="#9aa8a2" stroke-dasharray="5 5" stroke-width="1.5"/>`}
+ let pts=values.map((v,i)=>`${x(i)},${y(v)}`).join(' ');
+ s+=`<polyline points="${pts}" fill="none" stroke="${color}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>`;
+ values.forEach((v,i)=>{s+=`<circle cx="${x(i)}" cy="${y(v)}" r="5" fill="${color}" stroke="#fff" stroke-width="2"/><text x="${x(i)}" y="${y(v)-12}" text-anchor="middle" font-size="11" font-weight="700" fill="#34443e">${v}${unit}</text><text x="${x(i)}" y="${H-10}" text-anchor="middle" font-size="10" fill="#84928c">${labels[i]}</text>`});
+ svg.innerHTML=s;
+}
+drawChart('sleepChart',[7.2,6.5,7.2,6.5,7.2,6.5,9],5,10,1,'#668fd0','',7);
+drawChart('waterChart',[1.8,1.5,1.8,1.5,1.8,1.5,1.8],1,2.5,.5,'#2d8a70','');
+</script>
+</body></html>
